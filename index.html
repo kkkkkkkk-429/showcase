@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>凯 | 网页 & 工具开发</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #1a1a1a;
+      --text-secondary: #666;
+      --accent: #6366f1;
+      --accent-light: #eef2ff;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow: 0 1px 3px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.06);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,.06), 0 2px 4px -2px rgba(0,0,0,.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---- Nav ---- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,250,250,.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 56px;
+    }
+    nav .logo {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    nav .logo span { color: var(--accent); }
+    nav .links { display: flex; gap: 24px; }
+    nav .links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    nav .links a:hover { color: var(--accent); }
+
+    /* ---- Hero ---- */
+    .hero {
+      padding: 80px 0 48px;
+      text-align: center;
+    }
+    .hero .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -.5px;
+      margin-bottom: 8px;
+    }
+    .hero h1 .hl { color: var(--accent); }
+    .hero .sub {
+      font-size: 18px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .hero .loc {
+      font-size: 14px;
+      color: #999;
+    }
+    .hero .badge-row {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      font-size: 13px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ---- Section ---- */
+    section { padding: 60px 0; }
+    section h2 {
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 36px;
+      letter-spacing: -.3px;
+    }
+
+    /* ---- Service Cards ---- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: box-shadow .25s, transform .25s;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .card .icon { font-size: 28px; margin-bottom: 12px; }
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--text-secondary); margin-bottom: 12px; }
+    .card .price {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--accent);
+    }
+
+    /* ---- Why Me ---- */
+    .reasons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+    .reason .r-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+    .reason h3 { font-size: 16px; margin-bottom: 6px; }
+    .reason p { font-size: 14px; color: var(--text-secondary); }
+
+    /* ---- Process ---- */
+    .process {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .step {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+    .step .num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .step h3 { font-size: 15px; margin-bottom: 4px; }
+    .step p { font-size: 13px; color: var(--text-secondary); }
+    .process .arrow {
+      font-size: 20px;
+      color: #ccc;
+      align-self: center;
+      margin-top: 12px;
+    }
+
+    /* ---- CTA ---- */
+    .cta {
+      text-align: center;
+      padding: 60px 0 80px;
+    }
+    .cta h2 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    .cta p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+    .cta .btn {
+      display: inline-block;
+      padding: 14px 40px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      transition: filter .2s, transform .2s;
+    }
+    .cta .btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+    .cta .wechat {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #999;
+    }
+
+    /* ---- Footer ---- */
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: #aaa;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 640px) {
+      .hero { padding: 48px 0 32px; }
+      .hero h1 { font-size: 26px; }
+      .hero .sub { font-size: 15px; }
+      .cards { grid-template-columns: 1fr; }
+      .reasons { grid-template-columns: 1fr; }
+      .process { flex-direction: column; gap: 24px; }
+      .process .arrow { display: none; }
+      nav .links { display: none; }
+      section { padding: 40px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="container">
+      <a href="#" class="logo">凯<span>·dev</span></a>
+      <div class="links">
+        <a href="#services">服务</a>
+        <a href="#process">流程</a>
+        <a href="#contact">联系</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="avatar">🔰</div>
+      <h1>你好，我是<span class="hl">凯</span></h1>
+      <p class="sub">帮你把想法变成网页</p>
+      <p class="loc">📍 深圳 · 大学生开发者</p>
+      <div class="badge-row">
+        <span class="badge">响应式网页</span>
+        <span class="badge">品牌落地页</span>
+        <span class="badge">表单工具</span>
+        <span class="badge">自动化脚本</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2>我能为你做什么</h2>
+      <div class="cards">
+
+        <div class="card">
+          <div class="icon">🖥️</div>
+          <h3>个人主页 / 作品集网站</h3>
+          <p>设计师、摄影师、自由职业者的个人品牌页面。展示作品、介绍自己、联系方式全搞定。</p>
+          <div class="price">¥300 – 800</div>
+        </div>
+
+        <div class="card">
+          <div class="icon">🏪</div>
+          <h3>品牌落地页 / 小店页面</h3>
+          <p>微商、小品牌、创业项目的展示页。产品介绍、品牌故事、客户评价，一站式呈现。</p>
+          <div class="price">¥500 – 1500</div>
+        </div>
+
+        <div class="card">
+          <div class="icon">📋</div>
+          <h3>表单 / 预约 / 问卷页面</h3>
+          <p>美容院预约、活动报名、客户反馈收集。美观好用，数据自动汇总。</p>
+          <div class="price">¥200 – 500</div>
+        </div>
+
+        <div class="card">
+          <div class="icon">⚡</div>
+          <h3>数据处理 & 自动化脚本</h3>
+          <p>Excel 报表自动生成、数据清洗汇总、重复性工作一键搞定。</p>
+          <div class="price">¥100 – 300</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Me -->
+  <section>
+    <div class="container">
+      <h2>为什么选我</h2>
+      <div class="reasons">
+        <div class="reason">
+          <div class="r-icon">💬</div>
+          <h3>沟通简单</h3>
+          <p>你不懂技术没关系，我问五个问题就能开工</p>
+        </div>
+        <div class="reason">
+          <div class="r-icon">⚡</div>
+          <h3>交付快</h3>
+          <p>简单页面 1-2 天出稿，复杂项目一周内交付</p>
+        </div>
+        <div class="reason">
+          <div class="r-icon">💰</div>
+          <h3>价格实惠</h3>
+          <p>大学生创业起步，比市面便宜一半，质量不打折</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="container">
+      <h2>合作流程</h2>
+      <div class="process">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>聊需求</h3>
+          <p>告诉我你想做什么，给参考图也行</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>出初稿</h3>
+          <p>1-2 天给你看第一版</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>改到满意</h3>
+          <p>你说哪里改，我来调</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="step">
+          <div class="num">4</div>
+          <h3>交付收工</h3>
+          <p>确认没问题，付款交文件</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <div class="container">
+      <h2>有想法？聊聊看</h2>
+      <p>说出你的需求，我帮你看看能不能做 — 聊不要钱</p>
+      <a href="#" class="btn" onclick="copyWechat()">📱 复制微信号</a>
+      <div class="wechat" id="wechat-hint" style="display:none;">微信号已复制，打开微信粘贴添加</div>
+      <div class="wechat" style="margin-top:8px;font-size:15px;color:var(--accent);font-weight:600;letter-spacing:1px;">kkkkkkk-429</div>
+      <div class="wechat" style="font-size:12px;color:#bbb;margin-top:4px;">长按上方微信号可复制</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>凯 · 深圳大学生开发者 · 认真做每一页</p>
+    </div>
+  </footer>
+
+  <script>
+    function copyWechat() {
+      const wechat = 'kkkkkkk-429';
+      navigator.clipboard.writeText(wechat).then(() => {
+        const hint = document.getElementById('wechat-hint');
+        hint.style.display = 'block';
+        hint.style.animation = 'none';
+        hint.offsetHeight;
+        hint.style.animation = 'fadeIn .3s';
+      }).catch(() => {
+        prompt('请复制微信号：', wechat);
+      });
+    }
+  </script>
+</body>
+</html>
